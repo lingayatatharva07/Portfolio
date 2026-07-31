@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NLP Intelligence Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-brain"></i></div>
+                <div>
+                    <h2>NLP Studio</h2>
+                    <p>AI-powered language intelligence</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a class="active" href="#"><i class="fa-solid fa-house"></i> Overview</a>
+                <a href="#"><i class="fa-solid fa-microscope"></i> Analysis</a>
+                <a href="#"><i class="fa-solid fa-chart-line"></i> Insights</a>
+                <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+            <div class="sidebar-card">
+                <h3>Ready for enterprise AI</h3>
+                <p>Modular NLP processing with scalable architecture.</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="hero">
+                <div>
+                    <p class="eyebrow">Next-gen NLP platform</p>
+                    <h1>Transform raw text into actionable insight.</h1>
+                    <p class="hero-copy">Paste text, run advanced linguistic analysis, and explore keywords, entities, and structure in a polished workspace.</p>
+                </div>
+                <div class="hero-badge">Live analysis</div>
+            </header>
+
+            <section class="panel input-panel">
+                <div class="panel-header">
+                    <h3><i class="fa-solid fa-file-lines"></i> Input Text</h3>
+                    <span>Supports sentence, token, and entity analysis</span>
+                </div>
+                <textarea id="inputText" placeholder="Enter a paragraph or article to analyze..."></textarea>
+                <div class="actions">
+                    <button id="analyzeBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> Analyze</button>
+                    <button class="secondary" id="sampleBtn"><i class="fa-solid fa-star"></i> Sample Text</button>
+                </div>
+            </section>
+
+            <section class="metrics-grid">
+                <div class="metric-card">
+                    <i class="fa-solid fa-list-ol"></i>
+                    <h4 id="sentenceCount">0</h4>
+                    <p>Sentences</p>
+                </div>
+                <div class="metric-card">
+                    <i class="fa-solid fa-font"></i>
+                    <h4 id="wordCount">0</h4>
+                    <p>Tokens</p>
+                </div>
+                <div class="metric-card">
+                    <i class="fa-solid fa-key"></i>
+                    <h4 id="keywordCount">0</h4>
+                    <p>Keywords</p>
+                </div>
+                <div class="metric-card">
+                    <i class="fa-solid fa-building-user"></i>
+                    <h4 id="entityCount">0</h4>
+                    <p>Entities</p>
+                </div>
+            </section>
+
+            <section class="results-grid">
+                <article class="result-card">
+                    <h3><i class="fa-solid fa-arrow-down-short-wide"></i> Sentences</h3>
+                    <pre id="sentences">Awaiting analysis...</pre>
+                </article>
+                <article class="result-card">
+                    <h3><i class="fa-solid fa-tags"></i> Keywords</h3>
+                    <pre id="keywords">Awaiting analysis...</pre>
+                </article>
+                <article class="result-card">
+                    <h3><i class="fa-solid fa-spell-check"></i> POS Tags</h3>
+                    <pre id="pos">Awaiting analysis...</pre>
+                </article>
+                <article class="result-card">
+                    <h3><i class="fa-solid fa-id-card"></i> Named Entities</h3>
+                    <pre id="ner">Awaiting analysis...</pre>
+                </article>
+                <article class="result-card">
+                    <h3><i class="fa-solid fa-code-branch"></i> Dependencies</h3>
+                    <pre id="dependency">Awaiting analysis...</pre>
+                </article>
+                <article class="result-card">
+                    <h3><i class="fa-solid fa-layer-group"></i> Chunks</h3>
+                    <pre id="chunks">Awaiting analysis...</pre>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

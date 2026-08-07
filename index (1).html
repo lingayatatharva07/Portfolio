@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atharva Lingayat — Java Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#10141c;
+    --bg-raised:#161b26;
+    --line:#262c3a;
+    --text:#edeef2;
+    --muted:#8b93a1;
+    --amber:#d4a24c;
+    --teal:#4fd1c5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(16,20,28,0.85);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .brand{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:15px;color:var(--amber);}
+  .brand span{color:var(--muted);}
+  .nav-links{display:flex;gap:32px;font-size:14px;color:var(--muted);}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{
+    font-family:'JetBrains Mono',monospace;font-size:13px;
+    border:1px solid var(--amber);color:var(--amber);
+    padding:7px 14px;border-radius:4px;
+  }
+  .nav-cta:hover{background:var(--amber);color:#10141c;}
+  @media(max-width:720px){.nav-links{display:none;}}
+
+  /* HERO */
+  header.hero{padding:150px 0 100px;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;}
+  @media(max-width:880px){.hero-grid{grid-template-columns:1fr;}}
+  .avatar{margin-bottom:20px;display:block;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;color:var(--teal);font-size:13px;letter-spacing:.5px;margin-bottom:18px;}
+  .eyebrow::before{content:"// ";color:var(--muted);}
+  h1.title{font-size:clamp(36px,5vw,54px);font-weight:700;line-height:1.1;margin-bottom:18px;}
+  h1.title .accent{color:var(--amber);}
+  .lede{color:var(--muted);font-size:16.5px;max-width:480px;margin-bottom:32px;}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;
+    padding:12px 22px;border-radius:5px;display:inline-flex;align-items:center;gap:8px;
+    transition:transform .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--amber);color:#10141c;}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);}
+
+  /* IDE CARD */
+  .ide{
+    background:var(--bg-raised);border:1px solid var(--line);border-radius:10px;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);overflow:hidden;
+  }
+  .ide-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);}
+  .dot{width:10px;height:10px;border-radius:50%;}
+  .dot.r{background:#ff5f56;}.dot.y{background:#ffbd2e;}.dot.g{background:#27c93f;}
+  .filename{margin-left:10px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted);}
+  .ide-body{padding:22px 20px;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.9;}
+  .ide-body .ln{color:#4a5163;display:inline-block;width:22px;user-select:none;}
+  .kw{color:#c792ea;}.cls{color:var(--teal);}.str{color:#c3e88d;}.cmt{color:#6a7180;}.fn{color:var(--amber);}
+  .cursor{display:inline-block;width:7px;height:15px;background:var(--amber);vertical-align:middle;animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  /* SECTIONS */
+  section{padding:90px 0;border-top:1px solid var(--line);}
+  .section-head{margin-bottom:44px;}
+  .section-head .eyebrow{margin-bottom:8px;}
+  .section-head h2{font-size:30px;}
+
+  /* ABOUT / EDUCATION */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+  @media(max-width:800px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{color:var(--muted);}
+  .edu-item{
+    display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);
+  }
+  .edu-item:last-child{border-bottom:none;}
+  .edu-item .school{font-weight:600;}
+  .edu-item .degree{color:var(--muted);font-size:14px;}
+  .edu-item .yr{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted);white-space:nowrap;}
+  .badge{
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--amber);
+    border:1px solid var(--amber);border-radius:20px;padding:2px 9px;margin-left:8px;
+  }
+
+  /* PROJECTS */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media(max-width:880px){.proj-grid{grid-template-columns:1fr;}}
+  .proj-card{
+    background:var(--bg-raised);border:1px solid var(--line);border-radius:10px;
+    padding:26px 22px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s ease,transform .2s ease;
+  }
+  .proj-card:hover{border-color:var(--amber);transform:translateY(-4px);}
+  .proj-num{font-family:'JetBrains Mono',monospace;color:var(--teal);font-size:12px;}
+  .proj-card h3{font-size:18px;}
+  .proj-card p{color:var(--muted);font-size:14px;flex-grow:1;}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:11px;background:#1b2130;color:var(--muted);padding:3px 8px;border-radius:4px;}
+  .proj-link{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber);}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px 48px;}
+  @media(max-width:700px){.skills-grid{grid-template-columns:1fr;}}
+  .skill-cat h4{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--teal);margin-bottom:12px;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-size:13.5px;padding:7px 13px;border:1px solid var(--line);border-radius:6px;color:var(--text);
+  }
+
+  /* CONTACT */
+  .contact-box{
+    background:var(--bg-raised);border:1px solid var(--line);border-radius:14px;
+    padding:52px 40px;text-align:center;
+  }
+  .contact-box h2{font-size:30px;margin-bottom:12px;}
+  .contact-box p{color:var(--muted);margin-bottom:28px;}
+  .contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
+
+  footer{padding:30px 0;text-align:center;color:var(--muted);font-size:13px;font-family:'JetBrains Mono',monospace;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">atharva<span>.dev</span></div>
+    <div class="nav-links">
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+    </div>
+    <a class="nav-cta" href="#contact">Let's talk</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <svg class="avatar" width="88" height="88" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="44" cy="44" r="43" fill="#161b26" stroke="#262c3a" stroke-width="1.5"/>
+        <circle cx="44" cy="44" r="43" fill="url(#avatarGrad)" fill-opacity="0.12"/>
+        <circle cx="44" cy="36" r="14" fill="#d4a24c" fill-opacity="0.85"/>
+        <path d="M16 78c2-16 14-25 28-25s26 9 28 25" fill="#4fd1c5" fill-opacity="0.8"/>
+        <circle cx="44" cy="44" r="43" fill="none" stroke="#d4a24c" stroke-width="1.2" stroke-opacity="0.5"/>
+        <defs>
+          <linearGradient id="avatarGrad" x1="0" y1="0" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#d4a24c"/>
+            <stop offset="1" stop-color="#4fd1c5"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="eyebrow">MCA student · AI/ML specialization</div>
+      <h1 class="title">Atharva Lingayat,<br>building <span class="accent">full‑stack</span><br>software that works.</h1>
+      <p class="lede">Java full-stack developer with a growing focus on AI/ML — from React front ends to real-time AI pipelines and satellite image models. Currently pursuing my MCA at RCOEM, Nagpur.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#projects">View projects →</a>
+        <a class="btn btn-ghost" href="mailto:lingayatatharva466@gmail.com">Say hello</a>
+      </div>
+    </div>
+    <div class="ide">
+      <div class="ide-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <span class="filename">Developer.java</span>
+      </div>
+      <div class="ide-body">
+        <div><span class="ln">1</span><span class="kw">public class</span> <span class="cls">Developer</span> {</div>
+        <div><span class="ln">2</span>&nbsp;&nbsp;<span class="kw">String</span> name = <span class="str">"Atharva Lingayat"</span>;</div>
+        <div><span class="ln">3</span>&nbsp;&nbsp;<span class="kw">String</span> role = <span class="str">"Java Full Stack Dev"</span>;</div>
+        <div><span class="ln">4</span>&nbsp;&nbsp;<span class="kw">String[]</span> stack = {<span class="str">"Java"</span>, <span class="str">"React"</span>, <span class="str">"SQL"</span>};</div>
+        <div><span class="ln">5</span></div>
+        <div><span class="ln">6</span>&nbsp;&nbsp;<span class="kw">public void</span> <span class="fn">ship</span>() {</div>
+        <div><span class="ln">7</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmt">// turning ideas into products</span></div>
+        <div><span class="ln">8</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">deploy</span>(idea)<span class="cursor"></span></div>
+        <div><span class="ln">9</span>&nbsp;&nbsp;}</div>
+        <div><span class="ln">10</span>}</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">about</div>
+      <h2>From coursework to shipped projects</h2>
+    </div>
+    <div class="about-grid">
+      <p>I'm an MCA student at RCOEM Nagpur, specializing in Artificial Intelligence and Machine Learning, on top of a BCA foundation in computer applications. On the full-stack side I build with Java, React and SQL; on the AI side I've shipped a real-time video translation pipeline and a GAN-based satellite imaging system for an ISRO hackathon. I like projects that force both halves of that skill set to work together.</p>
+      <div>
+        <div class="edu-item">
+          <div><div class="school">RCOEM, Nagpur</div><div class="degree">Master's of Computer Application <span class="badge">CGPA 8.27</span></div></div>
+          <div class="yr">2025–2027</div>
+        </div>
+        <div class="edu-item">
+          <div><div class="school">GHRIET, Nagpur</div><div class="degree">Bachelor's of Computer Application <span class="badge">CGPA 8.12</span></div></div>
+          <div class="yr">2022–2025</div>
+        </div>
+        <div class="edu-item">
+          <div><div class="school">Shri Ram Junior College</div><div class="degree">HSC · 72.67%</div></div>
+          <div class="yr">2020–2022</div>
+        </div>
+        <div class="edu-item">
+          <div><div class="school">Jindal Vidya Mandir</div><div class="degree">SSC · 68%</div></div>
+          <div class="yr">2019–2020</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">selected work</div>
+      <h2>Projects</h2>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-num">01</div>
+        <h3>Play MP4</h3>
+        <p>A video streaming app for searching and playing YouTube videos, powered by RapidAPI's YouTube API.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Material UI</span><span class="tag">JavaScript</span></div>
+        <a class="proj-link" href="https://playmp4.vercel.app/" target="_blank">Live site →</a>
+      </div>
+      <div class="proj-card">
+        <div class="proj-num">02</div>
+        <h3>Translytic</h3>
+        <p>Real-time AI video captioning and translation system — speech-to-text, translation, subtitle generation and multilingual voice dubbing in one pipeline.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Whisper</span><span class="tag">Gemini API</span><span class="tag">OpenCV</span></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-num">03</div>
+        <h3>InfraNova AI</h3>
+        <p>A Pix2Pix GAN that translates Landsat 9 thermal imagery into RGB, paired with YOLOv8 for automated road extraction — built for an ISRO hackathon.</p>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">YOLOv8</span><span class="tag">Streamlit</span><span class="tag">Docker</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">toolbox</div>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <h4>// Full Stack</h4>
+        <div class="chip-row">
+          <span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">React</span>
+          <span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">REST APIs</span><span class="chip">CSS</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>// AI / ML</h4>
+        <div class="chip-row">
+          <span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">OpenCV</span><span class="chip">YOLOv8</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>// Core CS</h4>
+        <div class="chip-row">
+          <span class="chip">DSA</span><span class="chip">OOPs</span><span class="chip">DBMS</span><span class="chip">Operating Systems</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>// Tools</h4>
+        <div class="chip-row">
+          <span class="chip">Git / GitHub</span><span class="chip">VS Code</span><span class="chip">Postman</span><span class="chip">Docker</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>Let's build something.</h2>
+      <p>Open to full-stack and AI/ML opportunities — internships, projects, or just a good technical conversation.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:lingayatatharva466@gmail.com">lingayatatharva466@gmail.com</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/atharva-lingayat07" target="_blank">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/lingayatatharva07" target="_blank">GitHub</a>
+        <a class="btn btn-ghost" href="tel:+918956453783">+91 89564 53783</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Atharva Lingayat — Nagpur, India</footer>
+
+</body>
+</html>
